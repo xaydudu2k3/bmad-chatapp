@@ -1,0 +1,41 @@
+# Cursor Rules for Location Chat App Testing
+
+## Testing Guidelines
+- Always write tests in TypeScript with Playwright
+- Use descriptive test names that explain the behavior
+- Follow AAA pattern: Arrange, Act, Assert
+- Use data-testid attributes for reliable selectors
+- Mock external services (geolocation, WebSocket)
+- Include both positive and negative test cases
+
+## Code Style
+- Use camelCase for variable names
+- Add JSDoc comments for complex functions
+- Follow [fptm-batch-X] format for batch annotations
+- Author: quannvm1
+
+## File Structure
+- Tests go in `tests/` directory
+- Use `.spec.ts` extension for test files
+- Group related tests in describe blocks
+- One feature per test file when possible
+
+## QA Integration
+- Use QA agent for comprehensive testing reviews
+- Follow playwright-mcp-testing-checklist.md for systematic testing
+- Generate test scenarios from user stories with `*test-generate`
+- Execute tests using Playwright MCP with `*test-run`
+- Debug failing tests with `*test-debug`
+- Maintain test coverage above 80%
+- Run smoke tests before deployments with `*test-smoke`
+- Use browser automation with `*browser-*` commands
+- Document testing results in QA Results sections
+
+## Playwright Best Practices
+- Use page objects for reusable components
+- Configure proper timeouts and retries
+- Take screenshots on test failures
+- Use test.describe.parallel for independent tests
+- Mock API calls to avoid external dependencies
+
+

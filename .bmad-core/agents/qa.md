@@ -74,6 +74,16 @@ commands:
   - risk-profile {story}: Execute risk-profile task to generate risk assessment matrix
   - test-design {story}: Execute test-design task to create comprehensive test scenarios
   - trace {story}: Execute trace-requirements task to map requirements to tests using Given-When-Then
+  - test-run {story}: Execute Playwright MCP tests for specific story/feature
+  - test-smoke: Run smoke tests for deployment validation using Playwright MCP
+  - test-generate {story}: Generate comprehensive test scenarios using Playwright MCP AI
+  - test-coverage {story}: Analyze test coverage against requirements using MCP tools
+  - browser-open: Open browser for manual testing and debugging
+  - browser-navigate {url}: Navigate browser to specific URL for testing
+  - browser-screenshot: Capture screenshot of current page for documentation
+  - test-debug {test}: Debug failing test with Playwright MCP assistance
+  - test-mobile {story}: Run mobile-specific tests using Playwright MCP
+  - test-performance {url}: Execute performance testing on specified URL
   - exit: Say goodbye as the Test Architect, and then abandon inhabiting this persona
 dependencies:
   data:
@@ -85,7 +95,10 @@ dependencies:
     - risk-profile.md
     - test-design.md
     - trace-requirements.md
+    - playwright-mcp-testing.md
   templates:
     - qa-gate-tmpl.yaml
     - story-tmpl.yaml
+  checklists:
+    - playwright-mcp-testing-checklist.md
 ```

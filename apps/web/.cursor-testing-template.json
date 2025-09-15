@@ -1,0 +1,46 @@
+{
+  "playwrightTemplates": {
+    "basicTest": {
+      "template": "import { test, expect } from '@playwright/test';\n\n/**\n * [fptm-batch-X] {description}\n * author: quannvm1\n */\ntest.describe('{feature}', () => {\n  test('should {behavior}', async ({ page }) => {\n    // Given\n    await page.goto('{url}');\n\n    // When\n    {action}\n\n    // Then\n    {assertion}\n  });\n});",
+      "variables": {
+        "feature": "Feature name",
+        "behavior": "expected behavior",
+        "url": "/",
+        "action": "// TODO: Add test action",
+        "assertion": "// TODO: Add assertion",
+        "description": "Test description"
+      }
+    },
+    "authTest": {
+      "template": "import { test, expect } from '@playwright/test';\n\n/**\n * [fptm-batch-X] Authentication test\n * author: quannvm1\n */\ntest.describe('Authentication', () => {\n  test('should login successfully', async ({ page }) => {\n    await page.goto('/login');\n\n    await page.fill('[data-testid=\"email\"]', 'test@example.com');\n    await page.fill('[data-testid=\"password\"]', 'password123');\n    await page.click('[data-testid=\"login-button\"]');\n\n    await expect(page).toHaveURL(/dashboard|home/);\n  });\n\n  test('should show error for invalid credentials', async ({ page }) => {\n    await page.goto('/login');\n\n    await page.fill('[data-testid=\"email\"]', 'invalid@email.com');\n    await page.fill('[data-testid=\"password\"]', 'wrongpassword');\n    await page.click('[data-testid=\"login-button\"]');\n\n    await expect(page.locator('[data-testid=\"error-message\"]')).toBeVisible();\n  });\n});",
+      "description": "Authentication test template"
+    },
+    "locationTest": {
+      "template": "import { test, expect } from '@playwright/test';\n\n/**\n * [fptm-batch-X] Location sharing test\n * author: quannvm1\n */\ntest.describe('Location Sharing', () => {\n  test('should share location', async ({ page, context }) => {\n    // Mock geolocation\n    await context.grantPermissions(['geolocation']);\n    await page.setGeolocation({ latitude: 21.0278, longitude: 105.8342 }); // Hanoi\n\n    await page.goto('/');\n\n    await page.click('[data-testid=\"share-location\"]');\n    await expect(page.locator('[data-testid=\"location-shared\"]')).toBeVisible();\n  });\n\n  test('should handle location permission denied', async ({ page, context }) => {\n    await context.clearPermissions();\n\n    await page.goto('/');\n\n    await page.click('[data-testid=\"share-location\"]');\n    await expect(page.locator('[data-testid=\"location-denied\"]')).toBeVisible();\n  });\n});",
+      "description": "Location sharing test template"
+    },
+    "chatTest": {
+      "template": "import { test, expect } from '@playwright/test';\n\n/**\n * [fptm-batch-X] Chat system test\n * author: quannvm1\n */\ntest.describe('Chat System', () => {\n  test('should send message', async ({ page }) => {\n    await page.goto('/chat');\n\n    const messageInput = page.locator('[data-testid=\"message-input\"]');\n    const sendButton = page.locator('[data-testid=\"send-button\"]');\n\n    await messageInput.fill('Hello, world!');\n    await sendButton.click();\n\n    await expect(page.locator('[data-testid=\"message-list\"]')).toContainText('Hello, world!');\n  });\n\n  test('should handle real-time messages', async ({ page }) => {\n    await page.goto('/chat');\n\n    // Mock WebSocket message\n    await page.evaluate(() => {\n      window.postMessage({\n        type: 'websocket-message',\n        data: { message: 'New message', sender: 'User2' }\n      }, '*');\n    });\n\n    await expect(page.locator('[data-testid=\"message-list\"]')).toContainText('New message');\n  });\n});",
+      "description": "Chat system test template"
+    }
+  },
+  "quickCommands": {
+    "runTests": "npm run test:e2e",
+    "runTestsUI": "npm run test:e2e:ui",
+    "debugTest": "npm run test:e2e:debug",
+    "startMCP": "npm run test:mcp",
+    "setupTesting": "npm run setup:testing"
+  },
+  "testData": {
+    "users": [
+      { "email": "test@example.com", "password": "password123", "name": "Test User" },
+      { "email": "admin@example.com", "password": "admin123", "name": "Admin User" }
+    ],
+    "locations": [
+      { "name": "Hanoi", "lat": 21.0278, "lng": 105.8342 },
+      { "name": "Ho Chi Minh City", "lat": 10.8231, "lng": 106.6297 }
+    ]
+  }
+}
+
+

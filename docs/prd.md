@@ -270,7 +270,7 @@ The project will use a monorepo structure with shared components and utilities:
 
 - **Mapbox API:** Primary map provider with fallback to OpenStreetMap
 - **WebSocket Library:** Socket.io for real-time bidirectional communication
-- **Database:** MongoDB for user data, Redis for real-time caching
+- **Database:** Supabase PostgreSQL for user data, Redis for real-time caching
 - **Hosting:** AWS or DigitalOcean with CDN for global performance
 - **Monitoring:** Application performance monitoring and error tracking
 - **Security:** JWT authentication, rate limiting, input validation
